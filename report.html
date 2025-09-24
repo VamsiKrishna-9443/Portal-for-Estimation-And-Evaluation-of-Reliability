@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PEER – Project Report</title>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button class="btn" onclick="window.print()">Print to PDF</button>
+  </div>
+
+  <section class="cover">
+    <h1><strong>PEER</strong><br/><span class="subtitle">Portal for Estimation, Evaluation, and Reliability</span></h1>
+    <div class="meta">
+      <div>Version: 1.0</div>
+      <div id="genDate"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Overview</h2>
+    <p>
+      PEER is a lightweight, offline-capable web application to calculate the reliability of control systems
+      based on previous and current failure dates. The interface is modern, responsive, and simple to use.
+    </p>
+    <ul>
+      <li><strong>Frontend</strong>: HTML + CSS</li>
+      <li><strong>Logic</strong>: JavaScript (dropdowns, filtering, date calculations, CRUD, toasts)</li>
+      <li><strong>Data Model</strong>: SQL schema in <code>database.sql</code></li>
+      <li><strong>Persistence (demo)</strong>: Browser localStorage</li>
+      <li><strong>Offline</strong>: Fully self-contained, no network required</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Features</h2>
+    <h3>Home</h3>
+    <ul>
+      <li>Select <strong>Plant</strong> and <strong>Facility</strong>, then <strong>Search</strong></li>
+      <li>Results table shows: Name, T2, T1, Δt (days), Reliability = 1/Δt</li>
+    </ul>
+    <h3>Admin</h3>
+    <ul>
+      <li>Add <strong>Plant</strong>, <strong>Facility</strong>, and <strong>Control System</strong></li>
+      <li>Modify Plant (rename)</li>
+      <li>Modify Facility (rename and change parent Plant)</li>
+      <li>Edit/Delete with safeguards (cannot delete items in use)</li>
+    </ul>
+    <h3>Feedback</h3>
+    <ul>
+      <li>Calendar pickers for T2 and T1</li>
+      <li>Toast notifications for success, deletion, and warnings</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Reliability Calculation</h2>
+    <ul>
+      <li><strong>Date format</strong>: dd-mm-yyyy (stored and displayed)</li>
+      <li><strong>Δt</strong> = |T2 − T1| in days</li>
+      <li><strong>Reliability</strong> = 1 / Δt</li>
+      <li>If Δt is 0 or invalid, Reliability is left blank</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Data Model</h2>
+    <p>Schema overview from <code>database.sql</code>:</p>
+    <table class="table">
+      <thead>
+        <tr><th>Table</th><th>Columns</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>plants</td>
+          <td>id (PK), name</td>
+        </tr>
+        <tr>
+          <td>facilities</td>
+          <td>id (PK), plant_id (FK→plants.id), name</td>
+        </tr>
+        <tr>
+          <td>control_systems</td>
+          <td>id (PK), plant_id (FK), facility_id (FK), name, t2 (dd-mm-yyyy), t1 (dd-mm-yyyy)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2>5. UI & Color Palette</h2>
+    <p>The interface follows a professional palette with strong contrast and gentle accents.</p>
+    <table class="palette">
+      <tbody>
+        <tr>
+          <td><span class="swatch" style="--c:#1E88E5"></span></td>
+          <td><strong>Primary</strong></td>
+          <td>#1E88E5</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="--c:#43A047"></span></td>
+          <td><strong>Secondary</strong></td>
+          <td>#43A047</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="--c:#FBC02D"></span></td>
+          <td><strong>Accent</strong></td>
+          <td>#FBC02D</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="--c:#F5F7FA; border:1px solid #e2e8f0;"></span></td>
+          <td><strong>Background Light</strong></td>
+          <td>#F5F7FA</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="--c:#333333"></span></td>
+          <td><strong>Text</strong></td>
+          <td>#333333</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>6. Usage (Offline)</h2>
+    <ol>
+      <li>Open <code>index.html</code> in a modern browser.</li>
+      <li>Use the Admin tab to add data, then search on Home.</li>
+      <li>Data persists in localStorage; clear storage to reset.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>7. Accessibility & Responsiveness</h2>
+    <ul>
+      <li>Keyboard accessible controls</li>
+      <li>Clear focus styles and readable contrast</li>
+      <li>Responsive grid on small screens</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Future Enhancements</h2>
+    <ul>
+      <li>Export results as CSV</li>
+      <li>Column sorting and sticky table headers</li>
+      <li>Pagination for large datasets</li>
+      <li>Role-based access control</li>
+      <li>API-backed persistence (replace localStorage)</li>
+    </ul>
+  </section>
+
+  <script>
+    (function(){
+      var d = new Date();
+      var el = document.getElementById('genDate');
+      if (el) el.textContent = 'Generated on: ' + d.toLocaleDateString();
+    })();
+  </script>
+</body>
+</html>
