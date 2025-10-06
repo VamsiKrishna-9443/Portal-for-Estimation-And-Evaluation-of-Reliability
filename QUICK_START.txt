@@ -1,0 +1,166 @@
+================================================================================
+PEER APPLICATION - QUICK START GUIDE FOR XAMPP
+================================================================================
+
+STEP 1: COPY FILES
+------------------
+Copy all project files to: C:\xampp\htdocs\peer\
+(On Mac: /Applications/XAMPP/htdocs/peer/)
+(On Linux: /opt/lampp/htdocs/peer/)
+
+STEP 2: START XAMPP
+--------------------
+1. Open XAMPP Control Panel
+2. Click "Start" for Apache
+3. Click "Start" for MySQL
+4. Wait for both to show "Running" status
+
+STEP 3: SETUP DATABASE
+----------------------
+Option A - Automatic (Recommended):
+   1. Open browser
+   2. Go to: http://localhost/peer/setup_database.php
+   3. Wait for success message
+   4. DELETE setup_database.php file after setup
+
+Option B - Manual:
+   1. Open: http://localhost/phpmyadmin
+   2. Create database named: peer_db
+   3. Import database.sql file
+
+STEP 4: ACCESS APPLICATION
+--------------------------
+Open browser and go to: http://localhost/peer/index.php
+
+STEP 5: TEST IT
+---------------
+1. Click "Admin" tab
+2. Add a plant
+3. Add a facility for that plant
+4. Add a control system
+5. Go to "Home" tab and search
+
+================================================================================
+FILES CREATED FOR XAMPP CONNECTIVITY:
+================================================================================
+
+PHP Backend Files:
+- config.php                    (Database configuration)
+- setup_database.php            (One-time database setup)
+- index.php                     (Main application with API)
+- api/plants.php               (Plant operations API)
+- api/facilities.php           (Facility operations API)
+- api/control_systems.php      (Control System operations API)
+
+JavaScript:
+- script-api.js                (API-enabled JavaScript)
+
+Configuration:
+- .htaccess                    (URL rewriting & security)
+
+Documentation:
+- XAMPP_SETUP_GUIDE.md         (Detailed setup instructions)
+- QUICK_START.txt              (This file)
+
+Original Files (Still Available):
+- index.html                   (Offline version - uses localStorage)
+- script.js                    (Offline JavaScript)
+
+================================================================================
+DATABASE STRUCTURE:
+================================================================================
+
+Database Name: peer_db
+
+Tables:
+1. plants            (id, name)
+2. facilities        (id, plant_id, name)
+3. control_systems   (id, plant_id, facility_id, name, t2, t1)
+
+Sample Data Included: Yes (2 plants, 3 facilities, 3 control systems)
+
+================================================================================
+TROUBLESHOOTING:
+================================================================================
+
+Problem: Cannot access http://localhost/peer/
+Solution: 
+   - Verify Apache is running (green in XAMPP)
+   - Check files are in correct directory
+   - Try: http://localhost/peer/index.php
+
+Problem: Database connection failed
+Solution: 
+   - Verify MySQL is running (green in XAMPP)
+   - Check database "peer_db" exists in phpMyAdmin
+   - Verify config.php has correct credentials
+
+Problem: API not responding
+Solution:
+   - Check browser console (F12) for errors
+   - Test API directly: http://localhost/peer/api/plants.php
+   - Verify api/ folder exists with PHP files
+
+Problem: Can't delete plant/facility
+Solution: 
+   - This is normal - you can't delete items that are in use
+   - Delete dependent records first (control systems, then facilities, then plants)
+
+================================================================================
+ACCESSING FROM PHONE/TABLET:
+================================================================================
+
+1. Find your computer's IP address:
+   - Windows: Open CMD, type: ipconfig
+   - Mac: System Preferences > Network
+   - Linux: Terminal, type: ip addr
+
+2. On phone/tablet browser, go to:
+   http://YOUR-IP/peer/index.php
+   Example: http://192.168.1.100/peer/index.php
+
+3. Make sure both devices are on same WiFi network
+
+================================================================================
+SECURITY NOTES:
+================================================================================
+
+For Development (Local):
+   - Default settings are fine
+   - Root user with no password is OK
+
+For Production (Public Server):
+   1. Change MySQL root password
+   2. Update config.php with new password
+   3. Delete setup_database.php
+   4. Update CORS settings in config.php
+   5. Enable HTTPS
+
+================================================================================
+NEED MORE HELP?
+================================================================================
+
+See detailed documentation: XAMPP_SETUP_GUIDE.md
+
+Check logs:
+   - Apache: xampp/apache/logs/error.log
+   - PHP errors: Check browser console (F12)
+
+Common URLs:
+   - Application: http://localhost/peer/index.php
+   - phpMyAdmin: http://localhost/phpmyadmin
+   - XAMPP Dashboard: http://localhost/dashboard
+
+================================================================================
+VERSION INFORMATION:
+================================================================================
+
+Application: PEER (Portal for Estimation, Evaluation, and Reliability)
+Version: 1.0
+Database: MySQL via XAMPP
+Backend: PHP
+Frontend: HTML, CSS, JavaScript
+
+Created: 2025-10-06
+
+================================================================================
